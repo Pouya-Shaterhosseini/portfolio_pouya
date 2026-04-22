@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pouya Shaterhosseini</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0D2355;
+    --blue: #1A4FA0;
+    --mid: #2563EB;
+    --light: #3B82F6;
+    --pale: #DBEAFE;
+    --offwhite: #F4F7FF;
+    --dark: #111827;
+    --body: #1E3A5F;
+    --muted: #64748B;
+    --white: #FFFFFF;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ─────────────────────────────── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1rem 3rem;
+    background: rgba(13,35,85,0.97);
+    backdrop-filter: blur(10px);
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 1.1rem;
+    color: var(--white); letter-spacing: 0.05em;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: #CADCFC; text-decoration: none;
+    font-size: 0.85rem; font-weight: 500; letter-spacing: 0.05em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--white); }
+
+  /* ── HERO ────────────────────────────── */
+  #hero {
+    min-height: 100vh;
+    background: var(--navy);
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 6rem 4rem;
+    position: relative; overflow: hidden;
+  }
+  #hero::before {
+    content: '';
+    position: absolute; top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(37,99,235,0.25) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  #hero::after {
+    content: '';
+    position: absolute; bottom: -100px; left: 30%;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(59,130,246,0.12) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .hero-left { position: relative; z-index: 1; }
+  .hero-tag {
+    display: inline-block;
+    background: var(--mid); color: var(--white);
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.15em;
+    padding: 0.4rem 1rem; margin-bottom: 1.5rem;
+    text-transform: uppercase;
+  }
+  .hero-name {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 800; color: var(--white);
+    line-height: 1.1; margin-bottom: 0.5rem;
+  }
+  .hero-sub {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+    color: var(--light); font-weight: 600;
+    margin-bottom: 1.5rem;
+  }
+  .hero-desc {
+    color: #93B4E8; font-size: 1rem; line-height: 1.7;
+    max-width: 480px; margin-bottom: 2.5rem;
+  }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--mid); color: var(--white);
+    padding: 0.8rem 2rem; font-weight: 600; font-size: 0.9rem;
+    text-decoration: none; transition: background 0.2s, transform 0.2s;
+    letter-spacing: 0.03em;
+  }
+  .btn-primary:hover { background: var(--light); transform: translateY(-2px); }
+  .btn-outline {
+    border: 1.5px solid #3B82F6; color: #93B4E8;
+    padding: 0.8rem 2rem; font-weight: 500; font-size: 0.9rem;
+    text-decoration: none; transition: all 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--white); color: var(--white); }
+
+  .hero-right {
+    display: flex; justify-content: center; align-items: center;
+    position: relative; z-index: 1;
+  }
+  .hero-cards {
+    display: flex; flex-direction: column; gap: 1rem; width: 100%; max-width: 360px;
+  }
+  .info-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(59,130,246,0.3);
+    padding: 1.2rem 1.5rem;
+    position: relative; overflow: hidden;
+    animation: fadeSlide 0.6s ease both;
+  }
+  .info-card::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+    width: 3px; background: var(--light);
+  }
+  .info-card:nth-child(2) { animation-delay: 0.1s; }
+  .info-card:nth-child(3) { animation-delay: 0.2s; }
+  .card-label {
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em;
+    color: var(--light); text-transform: uppercase; margin-bottom: 0.3rem;
+  }
+  .card-value { font-size: 1rem; font-weight: 600; color: var(--white); }
+
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateX(20px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  /* ── SECTIONS ────────────────────────── */
+  section { padding: 5rem 6rem; }
+  section:nth-child(even) { background: var(--offwhite); }
+
+  .section-tag {
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.15em;
+    color: var(--mid); text-transform: uppercase; margin-bottom: 0.5rem;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-weight: 800; color: var(--navy);
+    margin-bottom: 0.75rem;
+  }
+  .section-line {
+    width: 48px; height: 3px; background: var(--mid); margin-bottom: 3rem;
+  }
+
+  /* ── ABOUT ───────────────────────────── */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .about-text { color: var(--body); line-height: 1.8; font-size: 1rem; }
+  .about-text p { margin-bottom: 1rem; }
+  .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .stat-box {
+    background: var(--navy); padding: 1.5rem;
+    border-left: 3px solid var(--light);
+  }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.8rem; font-weight: 800; color: var(--light);
+  }
+  .stat-label { font-size: 0.8rem; color: #93B4E8; margin-top: 0.2rem; }
+
+  /* ── EDUCATION ───────────────────────── */
+  .edu-timeline { position: relative; padding-left: 2rem; }
+  .edu-timeline::before {
+    content: ''; position: absolute; left: 0; top: 8px; bottom: 0;
+    width: 2px; background: var(--pale);
+  }
+  .edu-item {
+    position: relative; margin-bottom: 2.5rem; padding-left: 1.5rem;
+  }
+  .edu-item::before {
+    content: ''; position: absolute; left: -2rem; top: 6px;
+    width: 14px; height: 14px; border-radius: 50%;
+    background: var(--mid); border: 3px solid var(--white);
+    box-shadow: 0 0 0 2px var(--mid);
+  }
+  .edu-date { font-size: 0.8rem; color: var(--muted); font-weight: 500; margin-bottom: 0.3rem; }
+  .edu-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.1rem; color: var(--navy); }
+  .edu-place { color: var(--mid); font-size: 0.9rem; margin: 0.2rem 0; }
+  .edu-note { font-size: 0.85rem; color: var(--muted); }
+  .edu-badge {
+    display: inline-block; background: var(--pale); color: var(--blue);
+    font-size: 0.72rem; font-weight: 600; padding: 0.2rem 0.7rem;
+    margin-top: 0.5rem; margin-right: 0.3rem;
+  }
+
+  /* ── SKILLS ──────────────────────────── */
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; }
+  .skill-card {
+    background: var(--white); border: 1px solid var(--pale);
+    padding: 1.2rem 1.5rem;
+    border-top: 3px solid var(--mid);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .skill-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(26,79,160,0.12); }
+  .skill-name { font-weight: 600; color: var(--navy); font-size: 0.95rem; }
+
+  /* ── PROJECTS ────────────────────────── */
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
+  .project-card {
+    background: var(--white); border: 1px solid var(--pale);
+    padding: 1.8rem; position: relative; overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .project-card::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+    width: 4px; background: var(--mid);
+  }
+  .project-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(26,79,160,0.12); }
+  .project-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.1rem; color: var(--navy); margin-bottom: 0.7rem; }
+  .project-desc { font-size: 0.9rem; color: var(--body); line-height: 1.6; margin-bottom: 1rem; }
+  .project-tag {
+    display: inline-block; background: var(--pale); color: var(--blue);
+    font-size: 0.72rem; font-weight: 600; padding: 0.2rem 0.6rem;
+    margin-right: 0.3rem; margin-bottom: 0.3rem;
+  }
+
+  /* ── AWARDS ──────────────────────────── */
+  .awards-list { display: flex; flex-direction: column; gap: 1rem; max-width: 760px; }
+  .award-item {
+    display: grid; grid-template-columns: 80px 1fr;
+    gap: 1.5rem; align-items: center;
+    background: var(--white); border: 1px solid var(--pale);
+    padding: 1.2rem 1.5rem;
+    border-left: 4px solid var(--mid);
+  }
+  .award-year {
+    font-family: 'Syne', sans-serif; font-size: 1.3rem; font-weight: 800;
+    color: var(--mid); text-align: center;
+  }
+  .award-title { font-weight: 600; color: var(--navy); font-size: 0.95rem; }
+  .award-sub { font-size: 0.82rem; color: var(--muted); margin-top: 0.2rem; }
+
+  /* ── CONTACT ─────────────────────────── */
+  #contact { background: var(--navy); }
+  #contact .section-tag { color: var(--light); }
+  #contact .section-title { color: var(--white); }
+  #contact .section-line { background: var(--light); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+  .contact-text { color: #93B4E8; line-height: 1.7; }
+  .contact-links { display: flex; flex-direction: column; gap: 0.8rem; }
+  .contact-link {
+    display: flex; align-items: center; gap: 0.8rem;
+    color: #CADCFC; text-decoration: none; font-size: 0.95rem;
+    padding: 0.8rem 1rem; border: 1px solid rgba(59,130,246,0.25);
+    transition: all 0.2s;
+  }
+  .contact-link:hover { border-color: var(--light); color: var(--white); background: rgba(59,130,246,0.08); }
+  .contact-link span { font-size: 1.1rem; }
+
+  /* ── FOOTER ──────────────────────────── */
+  footer {
+    background: #060F24; color: #3B5A8A;
+    text-align: center; padding: 1.5rem;
+    font-size: 0.8rem; letter-spacing: 0.05em;
+  }
+
+  /* ── RESPONSIVE ──────────────────────── */
+  @media (max-width: 900px) {
+    #hero { grid-template-columns: 1fr; padding: 7rem 2rem 3rem; }
+    .hero-right { margin-top: 2rem; }
+    section { padding: 3.5rem 2rem; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">PS</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#awards">Awards</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Duales Studium · Informatik</div>
+    <h1 class="hero-name">Pouya<br>Shaterhosseini</h1>
+    <div class="hero-sub">Vom Physikstudium zur IT</div>
+    <p class="hero-desc">
+      Analytisches Denken, eigeninitiierte IT-Projekte und sieben Monate Tübingen –
+      ich bin bereit, vom ersten Tag an Verantwortung zu übernehmen.
+    </p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn-primary">Projekte ansehen</a>
+      <a href="#contact" class="btn-outline">Kontakt</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-cards">
+      <div class="info-card">
+        <div class="card-label">Standort</div>
+        <div class="card-value">Tübingen, Deutschland</div>
+      </div>
+      <div class="info-card">
+        <div class="card-label">Sprachen</div>
+        <div class="card-value">Deutsch · English · Farsi</div>
+      </div>
+      <div class="info-card">
+        <div class="card-label">Start</div>
+        <div class="card-value">September 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-tag">Über mich</div>
+  <h2 class="section-title">Ein konsequenter Weg in die IT</h2>
+  <div class="section-line"></div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>Aufgewachsen in Iran, habe ich die NODET-Schule besucht – eine staatliche Schule für Hochbegabte. Schon früh habe ich an internationalen Wettbewerben teilgenommen und gelernt, dass mir das Lösen komplexer Probleme liegt.</p>
+      <p>Nach zwei Semestern Physik an der Amirkabir University of Technology und Erfahrungen in einem Start-up-Team bin ich 2024 nach Deutschland gezogen. Ich hatte bereits Zulassungen der Universitäten Freiburg und Greifswald erhalten – trotzdem entschied ich mich bewusst für den dualen Weg: Theorie und Praxis vom ersten Tag an.</p>
+      <p>Seitdem habe ich eigenständig IT-Projekte entwickelt, mit n8n, Python, Docker und LLM-Integration gearbeitet – und bin bereit, das alles in einem echten Team einzusetzen.</p>
+    </div>
+    <div class="about-stats">
+      <div class="stat-box">
+        <div class="stat-num">3+</div>
+        <div class="stat-label">Eigene IT-Projekte</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">2J</div>
+        <div class="stat-label">Lehrerfahrung</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">4</div>
+        <div class="stat-label">Sprachen</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">3×</div>
+        <div class="stat-label">Int. Auszeichnungen</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-tag">Bildungsweg</div>
+  <h2 class="section-title">Education</h2>
+  <div class="section-line"></div>
+  <div class="edu-timeline">
+    <div class="edu-item">
+      <div class="edu-date">09/2021 – 06/2024</div>
+      <div class="edu-title">Oberschule NODET</div>
+      <div class="edu-place">Staatliche Schule für Hochbegabte · Iran</div>
+      <div class="edu-note">Abschlussnote: 1,1 (Abitur-Äquivalent)</div>
+    </div>
+    <div class="edu-item">
+      <div class="edu-date">09/2024 – 06/2025</div>
+      <div class="edu-title">Physik B.Sc.</div>
+      <div class="edu-place">Amirkabir University of Technology · Tehran Polytechnic</div>
+      <div class="edu-note">HZB anerkannt durch uni-assist</div>
+    </div>
+    <div class="edu-item">
+      <div class="edu-date">Zulassungen (nicht angetreten)</div>
+      <div class="edu-title">Reguläres Studium in Deutschland</div>
+      <div class="edu-place">Bewusste Entscheidung für das duale Modell</div>
+      <span class="edu-badge">Universität Freiburg</span>
+      <span class="edu-badge">Universität Greifswald</span>
+    </div>
+    <div class="edu-item">
+      <div class="edu-date">Ab September 2026</div>
+      <div class="edu-title">Duales Studium Informatik / Wirtschaftsinformatik</div>
+      <div class="edu-place">Ziel · Deutschland</div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-tag">Kompetenzen</div>
+  <h2 class="section-title">Skills</h2>
+  <div class="section-line"></div>
+  <div class="skills-grid">
+    <div class="skill-card"><div class="skill-name">n8n · Workflow-Automatisierung</div></div>
+    <div class="skill-card"><div class="skill-name">LLM / Prompt Engineering</div></div>
+    <div class="skill-card"><div class="skill-name">KI-Modellierung</div></div>
+    <div class="skill-card"><div class="skill-name">Python</div></div>
+    <div class="skill-card"><div class="skill-name">Docker</div></div>
+    <div class="skill-card"><div class="skill-name">Linux / Shell</div></div>
+    <div class="skill-card"><div class="skill-name">Analytische Problemlösung</div></div>
+    <div class="skill-card"><div class="skill-name">Quantum Computing (Grundlagen)</div></div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-tag">Eigeninitiative</div>
+  <h2 class="section-title">Projekte</h2>
+  <div class="section-line"></div>
+  <div class="projects-grid">
+    <div class="project-card">
+      <div class="project-title">ArXiv-Monitor</div>
+      <div class="project-desc">Automatisierter n8n-Workflow zur Überwachung und Analyse wissenschaftlicher Veröffentlichungen auf ArXiv. Zeigt Prozessdenken und KI-Integration.</div>
+      <span class="project-tag">n8n</span>
+      <span class="project-tag">Automatisierung</span>
+      <span class="project-tag">LLM</span>
+    </div>
+    <div class="project-card">
+      <div class="project-title">File-Organizer</div>
+      <div class="project-desc">Python-basiertes Tool zur automatischen Sortierung und Strukturierung von Dateisystemen – effizient, skalierbar, praxisnah.</div>
+      <span class="project-tag">Python</span>
+      <span class="project-tag">Automatisierung</span>
+    </div>
+    <div class="project-card">
+      <div class="project-title">Physik-Rechner</div>
+      <div class="project-desc">Anwendung zur Berechnung physikalischer Formeln – verbindet fachliches Wissen mit softwaretechnischer Umsetzung.</div>
+      <span class="project-tag">Python</span>
+      <span class="project-tag">Physik</span>
+    </div>
+  </div>
+  <div style="margin-top:2rem;">
+    <a href="https://github.com/Pouya-Shaterhosseini" target="_blank" class="btn-primary" style="display:inline-block;">
+      Alle Projekte auf GitHub →
+    </a>
+  </div>
+</section>
+
+<!-- AWARDS -->
+<section id="awards">
+  <div class="section-tag">Auszeichnungen</div>
+  <h2 class="section-title">Awards</h2>
+  <div class="section-line"></div>
+  <div class="awards-list">
+    <div class="award-item">
+      <div class="award-year">2017</div>
+      <div>
+        <div class="award-title">World Mathematics Invitational (WMI)</div>
+        <div class="award-sub">Verdienstpreis · Vietnam</div>
+      </div>
+    </div>
+    <div class="award-item">
+      <div class="award-year">2020</div>
+      <div>
+        <div class="award-title">International Avicenna Research Center</div>
+        <div class="award-sub">Anerkennungsurkunde · Start-up · LKW-Projekt</div>
+      </div>
+    </div>
+    <div class="award-item">
+      <div class="award-year">2018–21</div>
+      <div>
+        <div class="award-title">International Math Kangaroo</div>
+        <div class="award-sub">Mehrfache Ehrenurkunden</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-tag">Kontakt</div>
+  <h2 class="section-title">Kontakt</h2>
+  <div class="section-line"></div>
+  <div class="contact-grid">
+    <div class="contact-text">
+      <p style="margin-bottom:1rem;">Ich freue mich über jede Nachricht – ob Bewerbungsgespräch, Austausch oder Feedback zu meinen Projekten.</p>
+      <p>Ich bin bereit, vom ersten Tag an zu liefern – und auf alles, was danach kommt.</p>
+    </div>
+    <div class="contact-links">
+      <a href="mailto:pouya.sh.5048@gmail.com" class="contact-link">
+        <span>✉</span> pouya.sh.5048@gmail.com
+      </a>
+      <a href="https://linkedin.com/in/pouya-shaterhosseini" target="_blank" class="contact-link">
+        <span>in</span> linkedin.com/in/pouya-shaterhosseini
+      </a>
+      <a href="https://github.com/Pouya-Shaterhosseini" target="_blank" class="contact-link">
+        <span>⌥</span> github.com/Pouya-Shaterhosseini
+      </a>
+      <a href="tel:+4917662260047" class="contact-link">
+        <span>☎</span> +49 176 622 60047
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Pouya Shaterhosseini · Tübingen, Deutschland
+</footer>
+
+</body>
+</html>
